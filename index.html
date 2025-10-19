@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Org Chart Preview</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Purdue University - Internal Office Structure</h1>
+
+  <!-- Static HTML version -->
+  <div id="org-chart" class="org-chart html-mode">
+    <div class="level level-1">
+      <div class="node">President</div>
+    </div>
+    <div class="level level-2">
+      <div class="node">Finance Office</div>
+      <div class="node">Academic Affairs</div>
+      <div class="node">Student Services</div>
+    </div>
+    <div class="level level-3">
+      <div class="node">Accounts Payable</div>
+      <div class="node">Payroll</div>
+      <div class="node">Admissions</div>
+    </div>
+  </div>
+
+  <!-- Optional: JSON-rendered version (disabled by default) -->
+  <!-- <script>renderFromJSON = true;</script> -->
+  <script src="script.js"></script>
+</body>
+</html>

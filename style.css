@@ -1,0 +1,155 @@
+:root {
+  --node-bg: #ffffff;
+  --node-border: #ccc;
+  --node-radius: 10px;
+  --node-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  --primary-color: #ce1126;
+  --secondary-color: #f8f9fb;
+  --text-color: #333;
+  --hover-border: #999;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  margin: 0;
+  padding: 2rem;
+  background: var(--secondary-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.org-chart {
+  display: grid;
+  gap: 2rem;
+  justify-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.level {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+.node {
+  background: var(--node-bg);
+  border: 2px solid var(--node-border);
+  border-radius: var(--node-radius);
+  padding: 1rem 2rem;
+  text-align: center;
+  box-shadow: var(--node-shadow);
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  min-width: 150px;
+  position: relative;
+}
+
+.node:hover {
+  transform: scale(1.05);
+  border-color: var(--hover-border);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Level-specific styling */
+.level-1 .node {
+  background: linear-gradient(135deg, var(--primary-color), #a00d1e);
+  color: white;
+  border-color: var(--primary-color);
+  font-weight: 600;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+}
+
+.level-2 .node {
+  background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+  border-color: #bbb;
+  font-weight: 500;
+}
+
+.level-3 .node {
+  background: var(--node-bg);
+  border-color: #ddd;
+}
+
+/* Connection lines */
+.level-2::before,
+.level-3::before {
+  content: '';
+  position: absolute;
+  top: -1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 1rem;
+  background: #ccc;
+  z-index: -1;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  body {
+    padding: 1rem;
+  }
+  
+  .level {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .node {
+    min-width: 200px;
+    margin-bottom: 0.5rem;
+  }
+  
+  h1 {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .node {
+    padding: 0.8rem 1.5rem;
+    min-width: 180px;
+  }
+  
+  .org-chart {
+    gap: 1.5rem;
+  }
+}
+
+/* WordPress integration styles */
+.wp-org-chart {
+  margin: 2rem 0;
+}
+
+.wp-org-chart .org-chart {
+  margin: 0;
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white;
+    padding: 1rem;
+  }
+  
+  .node {
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+  
+  .node:hover {
+    transform: none;
+  }
+}

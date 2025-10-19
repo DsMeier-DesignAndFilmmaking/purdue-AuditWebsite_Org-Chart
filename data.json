@@ -1,0 +1,73 @@
+{
+  "name": "President",
+  "children": [
+    {
+      "name": "Finance Office",
+      "children": [
+        {
+          "name": "Accounts Payable",
+          "children": []
+        },
+        {
+          "name": "Payroll",
+          "children": []
+        },
+        {
+          "name": "Budget Planning",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Academic Affairs",
+      "children": [
+        {
+          "name": "Registrar",
+          "children": []
+        },
+        {
+          "name": "Research Office",
+          "children": []
+        },
+        {
+          "name": "Faculty Affairs",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "Student Services",
+      "children": [
+        {
+          "name": "Admissions",
+          "children": []
+        },
+        {
+          "name": "Housing",
+          "children": []
+        },
+        {
+          "name": "Career Services",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "IT Services",
+      "children": [
+        {
+          "name": "Network Infrastructure",
+          "children": []
+        },
+        {
+          "name": "Software Support",
+          "children": []
+        },
+        {
+          "name": "Security",
+          "children": []
+        }
+      ]
+    }
+  ]
+}
